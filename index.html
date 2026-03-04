@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JamiiAlert TZ - Ripoti Matatizo ya Jamii</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>JamiiAlert TZ</h1>
+        <p>Ripoti matatizo kama hatari ya mlipuko, mafuriko au takataka ili jamii iwe salama zaidi.</p>
+    </header>
+
+    <main>
+        <section id="report-section">
+            <h2>Ripoti Tatizo Jipya</h2>
+            <form id="reportForm">
+                <label for="category">Aina ya Tatizo:</label>
+                <select id="category" required>
+                    <option value="">Chagua...</option>
+                    <option value="hatari">Hatari ya Mlipuko au Kitu cha Kushuku</option>
+                    <option value="mafuriko">Mafuriko au Maji Machafu</option>
+                    <option value="takataka">Mifereji/Takataka Zilizoziba</option>
+                    <option value="engine">Tatizo Lingine</option>
+                </select>
+
+                <label for="description">Maelezo ya Tatizo:</label>
+                <textarea id="description" placeholder="Eleza kwa undani..." required></textarea>
+
+                <label for="locationInput">Eneo:</label>
+                <input type="text" id="locationInput" placeholder="e.g., Buguruni Market au Lat,Lng" required>
+
+                <div class="location-buttons">
+                    <button type="button" id="getLocationBtn">Tumia GPS Yangu (kwa eneo)</button>
+                    <span id="locationStatus"></span>
+                </div>
+
+                <label for="centerPhone">Namba ya Center (SMS itaenda hapa):</label>
+                <input type="tel" id="centerPhone" value=" " required>
+
+                <button type="submit" id="submitBtn">Ripoti Sasa</button>
+            </form>
+        </section>
+
+        <section id="reports-section">
+            <h2>Ripoti Zilizopo (<span id="reportCount">0</span>)</h2>
+            <ul id="reportsList"></ul>
+            <button id="clearAllBtn">Futa Ripoti Zote</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
